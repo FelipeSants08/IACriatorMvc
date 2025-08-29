@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme = "coffee">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <title>IACreation</title>
+</head>
+<body>
+    <nav class="navbar bg-base-300 shadow-sm">
+        <div class="flex-1">
+            <a class="btn btn-ghost text-xl" >IA creation</a>
+        </div>
+        <div class="flex-none">
+            <ul class="menu menu-horizontal px-1">
+                <li>
+                    <details>
+                        <summary>🌎</summary>
+                        <ul class="bg-base-100 rounded-t-none p-2">
+                            <li><a href="?lang=pt_BR">BR</a></li>
+                            <li><a href="?lang=en_US">US󠁧</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <a href="/caracters/new" class="btn btn-primary m-2" th:text="#{caracter.new}"></a>
+
+    <div th:if="${message}" role="alert" class="alert alert-success alert-soft m-4">
+        <span th:text="${message}"></span>
+    </div>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-center gap-4 p-8">
+        <div th:each="caracter : ${caracters}"
+             class="card bg-base-200 w-96 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-2xl border border-base-300">
+
+            <!-- Barra de nível no topo -->
+            <div class="p-4 bg-gradient-to-r from-primary to-secondary rounded-t-2xl">
+                <div class="flex items-center justify-between">
+                    <span class="text-white font-semibold" th:text="#{caracter.level}"></span>
+                    <span th:text="${caracter.level}" class="text-white font-bold"></span>%
+                </div>
+                <progress th:value="${caracter.level}" max="100"
+                          class="progress progress-accent w-full mt-2"></progress>
+            </div>
+
+            <!-- Conteúdo -->
+            <div class="card-body">
+                <h2 th:text="${caracter.name}"
+                    class="card-title text-lg font-bold text-primary"></h2>
+
+                <div class="space-y-1 text-sm text-base-content/80">
+                    <p><span class="font-semibold" th:text="#{caracter.ability}">:</span>
+                        <span th:text="${caracter.ability}"></span></p>
+
+                    <p><span class="font-semibold" th:text="#{caracter.type}"></span>
+                        <span th:text="${caracter.type}"></span></p>
+
+                    <p><span class="font-semibold" th:text="#{caracter.date}"></span>
+                        <span th:text="${#temporals.format(caracter.dateCreation, 'dd/MM/yyyy')}"></span></p>
+
+                    <p th:if="${caracter.bio != null and !#strings.isEmpty(caracter.bio)}">
+                        <span class="font-semibold" th:text="#{caracter.bio}"></span>
+                        <span th:text="${caracter.bio}"></span>
+                    </p>
+                </div>
+
+                <!-- Botões -->
+                <div class="card-actions justify-end mt-4">
+                    <button class="btn btn-error btn-sm" th:text="#{caracter.delete}"></button>
+                    <button class="btn btn-outline btn-sm" th:text="#{caracter.edit}"></button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
