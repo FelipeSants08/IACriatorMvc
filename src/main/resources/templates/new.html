@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org" data-theme="coffee">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <title>Novo Personagem</title>
+</head>
+<body class="min-h-screen bg-base-200">
+
+<nav class="navbar bg-base-300 shadow-sm">
+    <div class="flex-1">
+        <a class="btn btn-ghost text-xl" >IA creation</a>
+    </div>
+    <div class="flex-none">
+        <ul class="menu menu-horizontal px-1">
+            <li>
+                <details>
+                    <summary>🌎</summary>
+                    <ul class="bg-base-100 rounded-t-none p-2">
+                        <li><a href="?lang=pt_BR">🇧🇷</a></li>
+                        <li><a href="?lang=en_US">🏴󠁧󠁢󠁥󠁮󠁧󠁿</a></li>
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </div>
+</nav>
+<main class="flex items-center justify-center">
+    <div class="card w-full max-w-lg shadow-xl bg-base-100 p-6 ">
+        <h1 class="text-2xl font-bold text-center mb-6" th:text="#{caracter.new}"></h1>
+
+        <form action="/caracters/new" method="post" class="space-y-4">
+
+            <!-- Nome -->
+            <div class="form-control">
+                <label for="name" class="label">
+                    <span class="label-text" th:text="#{caracter.name}"></span>
+                </label>
+                <input type="text" id="name" name="name"
+                       class="input input-bordered w-full"
+                       minlength="3" maxlength="40" required>
+            </div>
+
+            <!-- Tipo (Enum) -->
+            <div class="form-control">
+                <label for="type" class="label">
+                    <span class="label-text" th:text="#{caracter.type}"></span>
+                </label>
+                <select id="type" name="type" class="select select-bordered w-full" required>
+                    <option value="HUMAN">Humano</option>
+                    <option value="CYBORG">Ciborgue</option>
+                    <option value="ALIEN">Alienígena</option>
+                    <option value="ANDROID">Andróide</option>
+                </select>
+            </div>
+
+            <!-- Level -->
+            <div class="form-control">
+                <label for="level" class="label">
+                    <span class="label-text" th:text="#{caracter.level}"></span>
+                </label>
+                <input type="number" id="level" name="level"
+                       class="input input-bordered w-full"
+                       min="1" max="100" required>
+            </div>
+
+            <!-- Habilidade -->
+            <div class="form-control">
+                <label for="ability" class="label">
+                    <span class="label-text" th:text="#{caracter.ability}"></span>
+                </label>
+                <input type="text" id="ability" name="ability"
+                       class="input input-bordered w-full"
+                       minlength="3" maxlength="60" required>
+            </div>
+
+            <!-- Bio (opcional) -->
+            <div class="form-control">
+                <label for="bio" class="label">
+                    <span class="label-text" th:text="#{caracter.bio}"></span>
+                </label>
+                <textarea id="bio" name="bio" maxlength="280" rows="4"
+                          class="textarea textarea-bordered w-full"></textarea>
+            </div>
+
+            <!-- Data de criação -->
+            <div class="form-control">
+                <label for="dateCreation" class="label">
+                    <span class="label-text" th:text="#{caracter.date.create}"></span>
+                </label>
+                <input type="date" id="dateCreation" name="dateCreation"
+                       class="input input-bordered w-full" required>
+            </div>
+
+            <!-- Botão -->
+            <div class="form-control mt-6">
+                <button type="submit" class="btn btn-primary w-full" th:text="#{caracter.button.save}"></button>
+                <a href="/caracters" class="btn btn-neutral w-full my-2" th:text="#{caracter.button.cancel}"></a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
